@@ -8,9 +8,9 @@ Nook Tab is a customisable new tab page. It has no account, advertising, analyti
 
 Your appearance settings, layout, shortcuts, to-do list, greeting name, uploaded background image, and Live sky location are stored locally in your browser. The extension does not sync them. Uninstalling the extension clears its local storage.
 
-## Most-visited shortcuts in Edge
+## Most-visited shortcuts
 
-When you turn on **Most visited** and grant permission, Nook Tab reads the titles and addresses of top sites ranked by Edge. It uses this list to show shortcuts on the new tab page. Nook Tab does not store, export, or send the list to anyone. These shortcuts use letter icons generated on your device. Turn **Most visited** off to revoke access and return to your saved shortcuts.
+When you turn on **Most visited** and grant permission in Edge or Firefox, Nook Tab reads the titles and addresses of top sites ranked by your browser. It uses this list to show shortcuts on the new tab page. Nook Tab does not store, export, or send the list to anyone. These shortcuts use letter icons generated on your device. Turn **Most visited** off to revoke access and return to your saved shortcuts.
 
 ## Requests to other services
 
