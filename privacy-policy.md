@@ -1,41 +1,38 @@
 # Nook Tab privacy policy
 
-_Last updated: 11 November 2026_
+_Last updated 3 December 2026_
 
-Nook Tab replaces your browser's new tab page. It has no accounts, no analytics, no advertising and no server of its own. The developer never receives any of your data.
+Nook Tab is a customisable new tab page. It has no account, advertising, analytics, or developer-operated backend. The developer does not receive your settings, searches, or location.
 
-## What stays on your device
+## Data stored on your device
 
-Everything you set up is saved in your browser's local storage for this extension and nowhere else: your theme and appearance choices, layout, shortcuts, to-do list, the name shown in the greeting, an uploaded background image, and the city used for the live sky. Removing the extension deletes it.
+Your appearance settings, layout, shortcuts, to-do list, greeting name, uploaded background image, and Live sky location are stored locally in your browser. The extension does not sync them. Uninstalling the extension clears its local storage.
 
-## What is sent to other services
+## Requests to other services
 
-The page asks a few public services for things it displays. Each request contains only what is listed here.
+| When | Data sent | Recipient |
+| --- | --- | --- |
+| You use themed shortcut icons | The icon name derived from the shortcut's hostname | jsDelivr (cdn.jsdelivr.net) |
+| You use original shortcut icons, or a themed icon is unavailable | The shortcut's origin, such as `https://github.com`, without its path or query | Google's favicon service (t3.gstatic.com) |
+| You select Material 3 in the web version | Requests for its font and colour library | Google Fonts (fonts.googleapis.com and fonts.gstatic.com) and jsDelivr (cdn.jsdelivr.net) |
+| You enter a city for Live sky | The city name for a location lookup | Open-Meteo (geocoding-api.open-meteo.com) |
+| Live sky is active and you have set a place | Coordinates rounded to two decimal places (about 1 km) for weather and sun times | Open-Meteo (api.open-meteo.com) |
+| You use a background image by web address | A request for the image at that address | The image host |
 
-| When | Sent | To |
-|---|---|---|
-| Shortcuts are shown with "Themed" icons (the default) | A guess at the brand name of each shortcut's site, such as `github` | jsDelivr (cdn.jsdelivr.net), which hosts the Simple Icons set |
-| A site is not in that icon set, or "Original site icons" is chosen | The address of each shortcut's site, such as `https://github.com` (never the full link) | Google's favicon service (t3.gstatic.com) |
-| The "Material 3" theme is active (the default) | A request for the Google Sans Flex font | Google Fonts (fonts.googleapis.com, fonts.gstatic.com) |
-| The "Material 3" theme is active (the default) | A request for Google's colour library file. It contains no personal data; the accent colour is worked out on your device. | jsDelivr (cdn.jsdelivr.net) |
-| The "Live sky" background is on and you typed a city | The city name, once, to find its coordinates | Open-Meteo (geocoding-api.open-meteo.com) |
-| The "Live sky" background is on and a place is set | That place's coordinates, rounded to two decimals (about 1 km), every 20 minutes | Open-Meteo (api.open-meteo.com) |
-| You set a background image by web address | A request for that image | The site hosting the image |
-
-As with any web request, these services also see your IP address. Choosing "Letters" for shortcut icons, a theme other than Material 3, and a background other than Live sky means the page makes none of these requests.
+The services receiving these requests can see your IP address. The browser extension includes the Material 3 font and colour library in its package. Choose **Letters** for shortcut icons, turn off **Live sky**, and use a local image or another background type to avoid the extension's optional icon, weather, and image requests.
 
 ## Searches
 
-Text typed in the search box goes to the search engine you picked. "Default" hands the search to your browser, which uses the engine set in your browser settings. The extension does not record or send your searches anywhere else.
+The search box sends your query to the search engine you select. **Default** uses the search engine configured in your browser. Nook Tab does not keep a search history.
 
 ## Location
 
-"Use my location" asks the browser for your position only when you click it. The coordinates are rounded to two decimals, saved on your device, and used only for the Open-Meteo requests above.
+**Use my location** asks your browser for your position when you click it. Nook Tab rounds the coordinates to two decimal places, stores them locally, and uses them for the weather requests above. You can clear the saved location by clearing the city field.
 
 ## Sharing a setup
 
-"Export" writes a file to your device containing your appearance, layout, shortcuts and background. It leaves out your name, to-dos and city. Nothing is uploaded; you decide who gets the file.
+**Export** creates a file on your device with your appearance settings, layout, shortcuts, search preferences, and background. The export excludes your greeting name, to-do list, and Live sky location. You choose whether to share the file.
 
 ## Contact
 
-Questions about this policy: _add your contact email or a link to your issue tracker here before publishing._
+For privacy questions, contact the project maintainer through the [Nook Tab issue tracker](https://github.com/SC136/nook-tab/issues).
