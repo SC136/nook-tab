@@ -10,7 +10,7 @@ Your appearance settings, layout, shortcuts, to-do list, greeting name, uploaded
 
 ## Most-visited shortcuts
 
-When you turn on **Most visited** and grant permission in Edge or Firefox, Nook Tab reads the titles and addresses of top sites ranked by your browser. It uses this list to show shortcuts on the new tab page. Nook Tab does not store, export, or send the list to anyone. These shortcuts use letter icons generated on your device. Turn **Most visited** off to revoke access and return to your saved shortcuts.
+When you turn on **Most visited** and grant permission in a supported browser, Nook Tab reads the titles and addresses of top sites ranked by your browser. It uses this list to show shortcuts on the new tab page. Nook Tab does not store, export, or send the list to anyone. These shortcuts use letter icons generated on your device. Turn **Most visited** off to revoke access and return to your saved shortcuts.
 
 ## Requests to other services
 

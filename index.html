@@ -169,6 +169,8 @@
   }
 
   .corner { position: fixed; top: 14px; right: 16px; display: flex; gap: 4px; z-index: 5; }
+  .install-link { position: fixed; top: 14px; left: 16px; z-index: 5; padding: 6px 10px; border-radius: 8px; color: var(--muted); font-size: 13px; }
+  .install-link:hover { color: var(--ink); background: var(--surface); }
   .corner button { padding: 6px 10px; border-radius: 8px; color: var(--muted); font-size: 13px; }
   .corner button:hover { color: var(--ink); background: var(--surface); }
 
@@ -575,6 +577,7 @@
 <div class="deco p5 slash" aria-hidden="true"></div>
 <div id="grid" aria-hidden="true"></div>
 
+<a class="install-link" href="preview/#install" target="_top">Install</a>
 <div class="corner">
   <button id="fmt" title="Switch 12/24-hour clock">24h</button>
   <button id="corner-reset" title="Put everything back where it started" hidden>Reset layout</button>
