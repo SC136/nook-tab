@@ -173,6 +173,15 @@
   .install-link:hover { color: var(--ink); background: var(--surface); }
   .corner button { padding: 6px 10px; border-radius: 8px; color: var(--muted); font-size: 13px; }
   .corner button:hover { color: var(--ink); background: var(--surface); }
+  #options-toggle { min-height: 36px; border: 1px solid var(--line); background: var(--surface); }
+  #options-menu {
+    position: fixed; inset: 58px 16px auto auto; margin: 0; padding: 8px;
+    border: 1px solid var(--line); border-radius: 16px;
+    background: var(--surface); color: var(--ink); box-shadow: 0 8px 24px #0003;
+  }
+  #options-menu:popover-open { display: grid; gap: 4px; min-width: 148px; }
+  #options-menu button { min-height: 36px; text-align: left; }
+  #options-menu button:hover { background: var(--highest, var(--bg)); }
 
   /* clock */
   .w { position: relative; }
@@ -579,10 +588,13 @@
 
 <a class="install-link" href="preview/#install" target="_top">Install</a>
 <div class="corner">
-  <button id="fmt" title="Switch 12/24-hour clock">24h</button>
-  <button id="corner-reset" title="Put everything back where it started" hidden>Reset layout</button>
-  <button id="layout-btn" title="Move, resize or remove things">Layout</button>
-  <button id="open-panel">Customise</button>
+  <button id="options-toggle" type="button" popovertarget="options-menu">Options</button>
+  <div id="options-menu" popover>
+    <button id="fmt" title="Switch 12/24-hour clock" popovertarget="options-menu" popovertargetaction="hide">24h</button>
+    <button id="corner-reset" title="Put everything back where it started" popovertarget="options-menu" popovertargetaction="hide" hidden>Reset layout</button>
+    <button id="layout-btn" title="Move, resize or remove things" popovertarget="options-menu" popovertargetaction="hide">Layout</button>
+    <button id="open-panel" popovertarget="options-menu" popovertargetaction="hide">Customise</button>
+  </div>
 </div>
 
 <main>
@@ -1260,6 +1272,7 @@ addEventListener('keydown', e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable;
   if (e.key === '/' && !typing) { e.preventDefault(); $('q').focus(); }
   if (e.key === 'Escape') {
+    if ($('options-menu').matches(':popover-open')) return;
     if (R.classList.contains('layout')) setLayoutMode(false);
     else if (panel.classList.contains('open')) panel.classList.remove('open');
     else if (a === $('q')) $('q').value = '';
