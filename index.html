@@ -666,6 +666,11 @@
       <select id="icons-style" class="field" style="flex:1;width:auto" aria-label="Shortcut icon style">
         <option value="pack">Themed (icon pack)</option><option value="site">Original site icons</option><option value="letters">Letters</option>
       </select></div>
+    <label class="row" id="icons-fallback-row"><span class="hint" style="margin:0">Themed icon fallback</span>
+      <select id="icons-fallback" class="field" style="flex:1;width:auto">
+        <option value="site">Original site icon</option><option value="letters">Letter</option>
+      </select>
+    </label>
     <div class="row"><button class="btn" id="panel-layout">Move &amp; resize…</button><button class="btn" id="panel-reset-layout">Reset layout</button></div>
   </section>
 
@@ -1008,6 +1013,8 @@ function syncPanel() {
   seg($('modes'), [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], fixed ? '' : cfg.mode,
       m => { cfg.mode = m; save(); }, fixed || cfg.bg === 'color' || cfg.bg === 'sky');
   $('icons-style').value = iconMode();
+  $('icons-fallback-row').hidden = iconMode() !== 'pack';
+  $('icons-fallback').value = cfg.iconFallback === 'letters' ? 'letters' : 'site';
   $('font').value = cfg.font;
   $('font-custom-row').hidden = cfg.font !== 'custom';
   if (document.activeElement !== $('font-custom')) $('font-custom').value = cfg.customFont;
@@ -1098,6 +1105,7 @@ $('import-file').onchange = async e => {
   } catch { $('share-msg').textContent = 'That file could not be imported.'; }
 };
 $('icons-style').onchange = e => { cfg.icons = e.target.value; save(); renderLinks(); };
+$('icons-fallback').onchange = e => { cfg.iconFallback = e.target.value; save(); renderLinks(); };
 $('sky-wx').onchange = e => { cfg.skyWx = e.target.value; save(); };
 $('sky-dim').oninput = e => { cfg.skyDim = +e.target.value; save(); };
 $('sky-city').onchange = async e => {
@@ -1332,7 +1340,7 @@ function setIcon(mono, url) {
     g.style.webkitMaskImage = g.style.maskImage = `url("${src}")`;
     mono.append(g); mono.classList.add('has-glyph');
   };
-  probe.onerror = site;                                // brand not in the pack
+  if (cfg.iconFallback !== 'letters') probe.onerror = site; // brand not in the pack
   probe.src = src;
 }
 function renderLinks() {
